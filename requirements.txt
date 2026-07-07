@@ -1,0 +1,13 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+lightgbm>=4.3
+shap>=0.46
+streamlit>=1.36
+matplotlib>=3.9
+scipy>=1.13
+pytest>=8.0
+kaggle>=1.6
+jupyter>=1.0
+black>=24.0
+ruff>=0.5

@@ -1,0 +1,29 @@
+# Data (raw and processed) — never commit
+data/
+
+# Virtual environment
+venv/
+.venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Credentials — never commit
+kaggle.json
+*.pem
+*.key
+.env
+.env.*
+
+# Model artifacts (regenerable)
+models/
+*.pkl
+*.joblib
