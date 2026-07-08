@@ -24,7 +24,11 @@ def test_birth_number_decodes_sex_and_dob() -> None:
     from src.data import load as load_mod
 
     df = pd.DataFrame(
-        {"client_id": [1, 2], "birth_number": ["706213", "450204"], "district_id": [1, 1]}
+        {
+            "client_id": [1, 2],
+            "birth_number": ["706213", "450204"],
+            "district_id": [1, 1],
+        }
     )
 
     birth = df["birth_number"].astype(str).str.zfill(6)

@@ -33,7 +33,9 @@ def _slope(values: np.ndarray) -> float:
     return float(np.polyfit(x, values, 1)[0])
 
 
-def _daily_balance(window: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp) -> pd.Series:
+def _daily_balance(
+    window: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp
+) -> pd.Series:
     """Reconstruct the end-of-day balance series over [start, end]."""
     eod = (
         window.sort_values(["trans_date", "trans_id"])
@@ -57,12 +59,12 @@ def _window_features(
     total_in = float(credits["amount"].sum())
     total_out = float(debits["amount"].sum())
 
-    monthly_in = (
-        credits.groupby(credits["trans_date"].dt.to_period("M"))["amount"].sum()
-    )
-    monthly_net = (
-        window.groupby(window["trans_date"].dt.to_period("M"))["signed_amount"].sum()
-    )
+    monthly_in = credits.groupby(credits["trans_date"].dt.to_period("M"))[
+        "amount"
+    ].sum()
+    monthly_net = window.groupby(window["trans_date"].dt.to_period("M"))[
+        "signed_amount"
+    ].sum()
     income_mean = float(monthly_in.mean()) if len(monthly_in) else 0.0
 
     balance = _daily_balance(window, start, end)
@@ -71,9 +73,7 @@ def _window_features(
     essential_out = float(
         debits.loc[debits["k_symbol"].isin(ESSENTIAL_SYMBOLS), "amount"].sum()
     )
-    discretionary_out = float(
-        debits.loc[debits["k_symbol"] == "", "amount"].sum()
-    )
+    discretionary_out = float(debits.loc[debits["k_symbol"] == "", "amount"].sum())
     max_withdrawal = float(debits["amount"].max()) if len(debits) else 0.0
 
     return {
@@ -129,9 +129,7 @@ def compute_loan_cashflow_features(
     return features
 
 
-def build_cashflow_features(
-    loans: pd.DataFrame, trans: pd.DataFrame
-) -> pd.DataFrame:
+def build_cashflow_features(loans: pd.DataFrame, trans: pd.DataFrame) -> pd.DataFrame:
     """Return one row per loan with Set B features (keyed by loan_id)."""
     trans_by_account = {
         account_id: group

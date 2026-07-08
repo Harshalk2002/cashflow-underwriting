@@ -98,10 +98,14 @@ def page_shap(art: dict) -> None:
     top = art["shap"].head(20).iloc[::-1]
     top = top.assign(
         source=np.where(
-            top["feature"].str.startswith("cf_"), "Cash-flow (Set B)", "Traditional (Set A)"
+            top["feature"].str.startswith("cf_"),
+            "Cash-flow (Set B)",
+            "Traditional (Set A)",
         )
     )
-    st.bar_chart(top, x="mean_abs_shap", y="feature", color="source", height=550, horizontal=True)
+    st.bar_chart(
+        top, x="mean_abs_shap", y="feature", color="source", height=550, horizontal=True
+    )
     n_cf = (art["shap"].head(20)["feature"].str.startswith("cf_")).sum()
     st.caption(
         f"{n_cf} of the top 20 features are cash-flow attributes. "
@@ -121,8 +125,12 @@ def page_swap_set(art: dict) -> None:
     swap_out = oof[champ_app & ~chall_app]
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Champion approved bad rate", f"{oof.loc[champ_app, 'default'].mean():.2%}")
-    c2.metric("Challenger approved bad rate", f"{oof.loc[chall_app, 'default'].mean():.2%}")
+    c1.metric(
+        "Champion approved bad rate", f"{oof.loc[champ_app, 'default'].mean():.2%}"
+    )
+    c2.metric(
+        "Challenger approved bad rate", f"{oof.loc[chall_app, 'default'].mean():.2%}"
+    )
     c3.metric(f"Swap-ins (n={len(swap_in)})", f"{swap_in['default'].mean():.2%} bad")
     c4.metric(f"Swap-outs (n={len(swap_out)})", f"{swap_out['default'].mean():.2%} bad")
 
@@ -133,21 +141,28 @@ def page_swap_set(art: dict) -> None:
 
     feats = art["features"]
     show_cols = [
-        "loan_id", "default", "app_loan_amount", "app_payment_to_income",
-        "cf_12m_min_balance", "cf_12m_income_regularity_cv",
-        "cf_12m_sanction_txn_count", "cf_12m_days_negative_balance",
+        "loan_id",
+        "default",
+        "app_loan_amount",
+        "app_payment_to_income",
+        "cf_12m_min_balance",
+        "cf_12m_income_regularity_cv",
+        "cf_12m_sanction_txn_count",
+        "cf_12m_days_negative_balance",
         "cf_6m_net_cashflow_trend",
     ]
     tab_in, tab_out = st.tabs(["Swap-ins", "Swap-outs"])
     with tab_in:
         st.dataframe(
             feats[feats["loan_id"].isin(swap_in["loan_id"])][show_cols],
-            hide_index=True, width="stretch",
+            hide_index=True,
+            width="stretch",
         )
     with tab_out:
         st.dataframe(
             feats[feats["loan_id"].isin(swap_out["loan_id"])][show_cols],
-            hide_index=True, width="stretch",
+            hide_index=True,
+            width="stretch",
         )
 
 
@@ -155,7 +170,9 @@ def page_applicant(art: dict) -> None:
     st.header("Single-applicant view")
     oof = art["oof"]
     feats = art["features"]
-    merged = oof.merge(feats.drop(columns=["default", "account_id", "grant_date"]), on="loan_id")
+    merged = oof.merge(
+        feats.drop(columns=["default", "account_id", "grant_date"]), on="loan_id"
+    )
 
     pick = st.selectbox(
         "Loan",
@@ -205,7 +222,8 @@ def page_applicant(art: dict) -> None:
 def main() -> None:
     st.title("Cash-Flow Underwriting — Quantifying the Open Banking Lift")
     missing = [
-        p for p in [PROCESSED / "oof_predictions.csv", REPORTS / "cv_metrics.csv"]
+        p
+        for p in [PROCESSED / "oof_predictions.csv", REPORTS / "cv_metrics.csv"]
         if not p.exists()
     ]
     if missing:
@@ -219,7 +237,12 @@ def main() -> None:
     art = load_artifacts()
     page = st.sidebar.radio(
         "View",
-        ["Model comparison", "SHAP importance", "Swap-set explorer", "Single applicant"],
+        [
+            "Model comparison",
+            "SHAP importance",
+            "Swap-set explorer",
+            "Single applicant",
+        ],
     )
     if page == "Model comparison":
         page_model_comparison(art)

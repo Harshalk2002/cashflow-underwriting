@@ -112,9 +112,7 @@ def test_full_pipeline_has_no_future_window(tmp_path: object) -> None:
     standard = build_cashflow_features(loans, trans)
 
     cutoff = loans.set_index("account_id")["grant_date"]
-    truncated_trans = trans[
-        trans["trans_date"] < trans["account_id"].map(cutoff)
-    ]
+    truncated_trans = trans[trans["trans_date"] < trans["account_id"].map(cutoff)]
     truncated = build_cashflow_features(loans, truncated_trans)
 
     pd.testing.assert_frame_equal(

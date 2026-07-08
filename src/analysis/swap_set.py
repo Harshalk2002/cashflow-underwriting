@@ -104,8 +104,11 @@ def plot_tradeoff(champ: pd.DataFrame, chall: pd.DataFrame, path: Path) -> None:
     )
     ax.axvline(TARGET_APPROVAL_RATE * 100, color="gray", ls=":", lw=1.5)
     ax.text(
-        TARGET_APPROVAL_RATE * 100 + 0.5, ax.get_ylim()[1] * 0.05,
-        "target 80%", color="gray", fontsize=9,
+        TARGET_APPROVAL_RATE * 100 + 0.5,
+        ax.get_ylim()[1] * 0.05,
+        "target 80%",
+        color="gray",
+        fontsize=9,
     )
     ax.set_xlabel("Approval rate (%)")
     ax.set_ylabel("Bad rate among approved (%)")
@@ -128,15 +131,13 @@ def main() -> int:
     champ_curve.assign(model="champion").pipe(
         lambda a: pd.concat([a, chall_curve.assign(model="challenger")])
     ).to_csv(REPORTS_DIR / "tradeoff_curves.csv", index=False)
-    plot_tradeoff(champ_curve, chall_curve, FIGURES_DIR / "approval_badrate_tradeoff.png")
+    plot_tradeoff(
+        champ_curve, chall_curve, FIGURES_DIR / "approval_badrate_tradeoff.png"
+    )
 
     print(f"At {TARGET_APPROVAL_RATE:.0%} approval:")
-    print(
-        f"  champion approved bad rate:   {swap['champion_approved_bad_rate']:.3%}"
-    )
-    print(
-        f"  challenger approved bad rate: {swap['challenger_approved_bad_rate']:.3%}"
-    )
+    print(f"  champion approved bad rate:   {swap['champion_approved_bad_rate']:.3%}")
+    print(f"  challenger approved bad rate: {swap['challenger_approved_bad_rate']:.3%}")
     print(
         f"  swap-ins  n={swap['n_swap_in']:3d}  bad rate {swap['swap_in_bad_rate']:.3%}"
     )

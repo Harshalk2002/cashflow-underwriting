@@ -43,9 +43,7 @@ def build_traditional_features(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     )
 
     # Card held at application time: issued strictly before the grant date.
-    with_card = df.merge(
-        card[["disp_id", "issue_date"]], on="disp_id", how="left"
-    )
+    with_card = df.merge(card[["disp_id", "issue_date"]], on="disp_id", how="left")
     has_card = (
         with_card["issue_date"].notna()
         & (with_card["issue_date"] < with_card["grant_date"])
@@ -63,12 +61,8 @@ def build_traditional_features(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
             # No stated income exists in Berka; district average salary is the
             # standard income proxy for a payment-burden ratio.
             "app_payment_to_income": df["payments"] / df["avg_salary"],
-            "app_account_tenure_days": (
-                df["grant_date"] - df["open_date"]
-            ).dt.days,
-            "app_owner_age": (
-                (df["grant_date"] - df["birth_date"]).dt.days / 365.25
-            ),
+            "app_account_tenure_days": (df["grant_date"] - df["open_date"]).dt.days,
+            "app_owner_age": ((df["grant_date"] - df["birth_date"]).dt.days / 365.25),
             "app_owner_is_female": (df["sex"] == "F").astype(int),
             "app_district_avg_salary": df["avg_salary"],
             "app_district_unemployment": df["unemployment_96"],
